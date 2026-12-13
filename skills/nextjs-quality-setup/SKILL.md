@@ -4,7 +4,7 @@ description: Cria (se preciso) e configura um projeto Next.js (App Router, TypeS
 license: MIT
 metadata:
   author: claudiosoaresdev
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # nextjs-quality-setup
@@ -69,7 +69,7 @@ npm i -D prettier eslint-config-prettier
 # Hooks e commits
 npm i -D husky lint-staged @commitlint/cli @commitlint/config-conventional
 # Testes unitários
-npm i -D vitest @vitest/coverage-v8 @vitejs/plugin-react vite-tsconfig-paths jsdom @testing-library/react @testing-library/dom @testing-library/jest-dom @types/node@24
+npm i -D vitest @vitest/coverage-v8 @vitejs/plugin-react jsdom @testing-library/react @testing-library/dom @testing-library/jest-dom @types/node@24
 # Testes end-to-end
 npm i -D @playwright/test
 ```
@@ -77,7 +77,7 @@ npm i -D @playwright/test
 Regras de versão:
 
 - `eslint` e `eslint-config-next` já vêm do `create-next-app`. Se faltarem, instale `eslint eslint-config-next` na mesma versão do `next`.
-- **Vitest:** o guia oficial do Next usa o Vitest atual com `@types/node@24`. Se o projeto precisar ficar com `@types/node@20`, fixe `vitest@^4` e `@vitest/coverage-v8@^4` e não instale `@types/node@24`. `@vitest/coverage-v8` sempre na mesma major do `vitest`.
+- **Vitest:** o guia oficial do Next usa o Vitest atual com `@types/node@24`. Se o projeto precisar ficar com `@types/node@20`, fixe `vitest@^4` e `@vitest/coverage-v8@^4`, não instale `@types/node@24` e instale também `vite-tsconfig-paths` (o Vite que vem com o Vitest 4 não resolve o alias `@/` sozinho; ver a nota do `vitest.config.mts`). `@vitest/coverage-v8` sempre na mesma major do `vitest`.
 - `@commitlint/cli` e `@commitlint/config-conventional` na mesma major.
 - Não instale `eslint-plugin-prettier`. O padrão é `eslint-config-prettier` (desliga regras que brigam com o Prettier) e o Prettier rodando à parte.
 
@@ -199,11 +199,11 @@ Não use `husky install` (sintaxe antiga). Mantenha `npx --no --` no `commit-msg
 
 ```ts
 import react from "@vitejs/plugin-react";
-import tsconfigPaths from "vite-tsconfig-paths";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
-  plugins: [tsconfigPaths(), react()],
+  plugins: [react()],
+  resolve: { tsconfigPaths: true },
   test: {
     environment: "jsdom",
     setupFiles: ["./vitest.setup.ts"],
@@ -218,6 +218,8 @@ export default defineConfig({
   },
 });
 ```
+
+`resolve.tsconfigPaths` faz o Vite ler os `paths` do `tsconfig.json`, então o alias `@/` funciona nos testes sem plugin. No Vitest 4 (fallback acima), troque essa linha por `plugins: [tsconfigPaths(), react()]` com `import tsconfigPaths from "vite-tsconfig-paths"`.
 
 Sem `src/`, troque os globs `src/**` por `app/**`, `components/**` e `lib/**`.
 
@@ -377,7 +379,8 @@ jobs:
 - **lint-staged:** nunca `eslint .` no config.
 - **`commit-msg`:** mantenha `npx --no --`.
 - **`eslint-config-prettier/flat`** tem de ser o último item antes dos ignores, senão regras de estilo voltam a brigar com o Prettier.
-- **Vitest sem `vite-tsconfig-paths`** não resolve `@/`: os testes falham com "Failed to resolve import".
+- **Vitest sem `resolve.tsconfigPaths`** (ou sem `vite-tsconfig-paths` no Vitest 4) não resolve `@/`: os testes falham com "Failed to resolve import". Com o Vitest atual, não instale `vite-tsconfig-paths`: o Vite avisa que o plugin é redundante.
+- **`create-next-app` recente já vem com ESLint 10.** A flat config acima funciona igual; não rebaixe.
 - **Vitest 5 e `@types/node@20`** não convivem. Suba para `@types/node@24` ou fixe o Vitest 4.
 - **Vitest e Playwright** varrem `node_modules`, `.next` e `e2e/` se `include`/`testDir` não forem restritos (já restritos acima).
 - **Playwright na porta errada:** o `webServer` e o `baseURL` usam a mesma `PORT`.
@@ -385,6 +388,6 @@ jobs:
 
 ## Resumo final ao usuário
 
-Liste os arquivos criados ou alterados, os scripts novos, o resultado de cada comando de validação e o que ficou pendente (browsers do Playwright, CI, primeiro commit). Explique as escolhas em uma frase cada: flat config do Next (padrão do `create-next-app`), `eslint-config-prettier` em vez de `eslint-plugin-prettier` (lint mais rápido e sem conflito), Vitest com `vite-tsconfig-paths` (alias `@/`), Playwright contra o build de produção (o que vai para o ar).
+Liste os arquivos criados ou alterados, os scripts novos, o resultado de cada comando de validação e o que ficou pendente (browsers do Playwright, CI, primeiro commit). Explique as escolhas em uma frase cada: flat config do Next (padrão do `create-next-app`), `eslint-config-prettier` em vez de `eslint-plugin-prettier` (lint mais rápido e sem conflito), Vitest com `resolve.tsconfigPaths` (alias `@/` sem plugin), Playwright contra o build de produção (o que vai para o ar).
 
 Próximo passo sugerido: `nextjs-trpc-setup` para instalar a stack de app.

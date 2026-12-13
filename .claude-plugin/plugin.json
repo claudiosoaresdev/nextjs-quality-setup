@@ -1,7 +1,7 @@
 {
   "name": "nextjs-quality-setup",
   "description": "Skill que cria e configura um projeto Next.js (App Router) com ESLint, Prettier, Husky, lint-staged, commitlint, Vitest e Playwright.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Claudio Soares",
     "url": "https://github.com/claudiosoaresdev"

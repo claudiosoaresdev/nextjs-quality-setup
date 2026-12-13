@@ -21,7 +21,7 @@ Todo projeto novo começa com as mesmas horas de configuração: ESLint brigando
 | Husky | `husky` 9 | Hooks de git `pre-commit` e `commit-msg` |
 | lint-staged | `lint-staged` | ESLint e Prettier só nos arquivos do commit |
 | commitlint | `@commitlint/cli`, `@commitlint/config-conventional` | Mensagens no padrão [Conventional Commits](https://www.conventionalcommits.org/pt-br/) |
-| Vitest | `vitest`, `@vitest/coverage-v8`, `@vitejs/plugin-react`, `vite-tsconfig-paths`, `jsdom`, `@testing-library/react`, `@testing-library/dom`, `@testing-library/jest-dom`, `@types/node@24` | Testes unitários e de componentes, com cobertura |
+| Vitest | `vitest`, `@vitest/coverage-v8`, `@vitejs/plugin-react`, `jsdom`, `@testing-library/react`, `@testing-library/dom`, `@testing-library/jest-dom`, `@types/node@24` | Testes unitários e de componentes, com cobertura |
 | Playwright | `@playwright/test` | Testes end-to-end contra o build de produção |
 
 ### Arquivos criados
@@ -129,8 +129,8 @@ skills/nextjs-quality-setup/
 | Ponto | Motivo |
 | --- | --- |
 | `eslint-config-prettier` em vez de `eslint-plugin-prettier` | Lint mais rápido e sem conflito; o Prettier formata, o ESLint só aponta problemas de código |
-| Vitest com `vite-tsconfig-paths` | Sem ele, imports com `@/` falham nos testes |
-| `@types/node@24` | Exigido pelo Vitest 5, como no guia oficial do Next. Projetos que precisam ficar no `@types/node@20` usam o Vitest 4 |
+| Vitest com `resolve.tsconfigPaths` | O Vite resolve o alias `@/` direto do `tsconfig.json`, sem plugin extra |
+| `@types/node@24` | Exigido pelo Vitest 5, como no guia oficial do Next. Projetos que precisam ficar no `@types/node@20` usam o Vitest 4 com `vite-tsconfig-paths` |
 | Playwright contra `build` + `start` | Testa o que vai para produção, não o servidor de desenvolvimento |
 | Husky 9 com `"prepare": "husky"` | Sintaxe atual; `husky install` é da versão antiga |
 

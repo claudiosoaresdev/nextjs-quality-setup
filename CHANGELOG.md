@@ -6,6 +6,13 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-13
+
+### Fixed
+
+- Vitest resolve o alias `@/` com `resolve.tsconfigPaths` do Vite, sem o plugin `vite-tsconfig-paths` (redundante no Vite atual). O plugin fica só como fallback para o Vitest 4.
+- Aviso de que o `create-next-app` recente já vem com ESLint 10.
+
 ## [1.0.0] - 2026-12-13
 
 ### Added
@@ -20,5 +27,6 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - README com instalação no Claude Code, Codex, Antigravity e claude.ai.
 - Validação automática da skill no GitHub Actions.
 
-[Unreleased]: https://github.com/claudiosoaresdev/nextjs-quality-setup/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/claudiosoaresdev/nextjs-quality-setup/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/claudiosoaresdev/nextjs-quality-setup/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/claudiosoaresdev/nextjs-quality-setup/releases/tag/v1.0.0
