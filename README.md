@@ -26,7 +26,7 @@ Todo projeto novo começa com as mesmas horas de configuração: ESLint brigando
 
 ### Arquivos criados
 
-`eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `lint-staged.config.mjs`, `commitlint.config.mjs`, `.husky/pre-commit`, `.husky/commit-msg`, `vitest.config.mts`, `vitest.setup.ts`, `playwright.config.ts`, um teste unitário e um teste e2e de exemplo, e, se você quiser, `.github/workflows/ci.yml`.
+`eslint.config.mjs` (ou só o `eslint-config-prettier` acrescentado ao do `create-next-app`), `.prettierrc.json`, `.prettierignore`, `lint-staged.config.mjs`, `commitlint.config.mjs`, `.husky/pre-commit`, `.husky/commit-msg`, `vitest.config.mts`, `vitest.setup.ts`, `playwright.config.ts`, um teste e2e de exemplo, um teste do `cn` se o projeto tiver shadcn, e, se você quiser, `.github/workflows/ci.yml`.
 
 ### Scripts no `package.json`
 
@@ -34,20 +34,21 @@ Todo projeto novo começa com as mesmas horas de configuração: ESLint brigando
 | --- | --- |
 | `lint` / `lint:fix` | `eslint` / `eslint --fix` |
 | `format` / `format:check` | `prettier --write .` / `prettier --check .` |
-| `typecheck` | `tsc --noEmit` |
+| `typecheck` | `next typegen && tsc --noEmit` (gera os tipos de rota antes, sem precisar de build) |
 | `test` / `test:watch` / `test:coverage` | `vitest run` / `vitest` / `vitest run --coverage` |
 | `test:e2e` | `playwright test` |
 | `prepare` | `husky` |
 
 ## Como funciona
 
-1. **Detecta** o projeto: gerenciador de pacotes, versões do Next e do Node, `src/`, TypeScript, git e configs existentes.
-2. **Cria o projeto** com `create-next-app` (TypeScript, App Router, Tailwind, ESLint, `src/`, alias `@/*`) se não houver um.
-3. **Instala** as dependências com o gerenciador do projeto (npm, pnpm, yarn ou bun).
-4. **Cria os arquivos.** Configs que já existem são lidas e comparadas: a skill propõe a mudança antes de editar.
+As configs ficam em `templates/` e quem aplica é o script `scripts/quality.mjs`, testado no CI. O agente não escreve config à mão.
+
+1. **`detect`:** gerenciador de pacotes, versões do Next e do Node, `src/`, git, Jest, `@types/node` e configs existentes.
+2. **Projeto novo**, se não houver: `create-next-app` com TypeScript, App Router, Tailwind, ESLint, `src/` e alias `@/*`.
+3. **`install`:** as dependências com o gerenciador do projeto (npm, pnpm, yarn ou bun).
+4. **`files`:** grava as configs, acrescenta os scripts sem trocar os que existem, ativa o Husky e completa o `.gitignore`. Config existente com outro conteúdo faz o script parar sem gravar nada, até você aprovar o `--force`. Rodar de novo não muda nada.
 5. **Formata** o projeto uma vez com o Prettier.
-6. **Valida:** `lint`, `format:check`, `typecheck`, `test` e `build`, e prova que o commitlint rejeita uma mensagem fora do padrão.
-7. **CI opcional** no GitHub Actions.
+6. **`verify`:** `lint`, `format:check`, `typecheck`, `test`, `build`, `test:e2e` (com `--e2e`), Husky ativo e commitlint rejeitando mensagem fora do padrão.
 
 ## Quando usar
 
@@ -121,8 +122,15 @@ Depois de instalar, abra uma sessão nova para o agente carregar a skill.
 
 ```
 skills/nextjs-quality-setup/
-└── SKILL.md    # passo a passo com todas as configs
+├── SKILL.md                 # fluxo e decisões
+├── scripts/quality.mjs      # detect, install, files, verify
+└── templates/               # as configs que vão para o projeto
 ```
+
+## Testes
+
+- **Unitários** (`tests/quality.test.mjs`): o `files` em projetos de exemplo (npm, pnpm, sem `src/`), a fusão com o `eslint.config.mjs` do `create-next-app`, conflitos e `--force`, scripts existentes preservados, `--legacy-vitest`, `--no-e2e`, `--ci` e idempotência.
+- **Ponta a ponta** (`tests/e2e.sh`): `create-next-app` de verdade → `install` → `files` → `format` → `verify --e2e` com o Chromium do Playwright. Roda no CI a cada push.
 
 ## Decisões
 
@@ -133,6 +141,7 @@ skills/nextjs-quality-setup/
 | `@types/node@24` | Exigido pelo Vitest 5, como no guia oficial do Next. Projetos que precisam ficar no `@types/node@20` usam o Vitest 4 com `vite-tsconfig-paths` |
 | Playwright contra `build` + `start` | Testa o que vai para produção, não o servidor de desenvolvimento |
 | Husky 9 com `"prepare": "husky"` | Sintaxe atual; `husky install` é da versão antiga |
+| `next typegen` antes do `tsc` | Gera os tipos de rota (`LayoutProps`, `PageProps`) sem precisar de build, então o `typecheck` funciona num projeto recém-criado |
 
 ## Skills relacionadas
 

@@ -1,0 +1,1 @@
+__EXEC_NO_INSTALL__ commitlint --edit "$1"
