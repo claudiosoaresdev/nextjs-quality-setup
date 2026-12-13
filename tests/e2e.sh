@@ -10,6 +10,8 @@ mkdir -p "$work" && cd "$work"
 
 npx --yes create-next-app@latest app --ts --eslint --tailwind --app --src-dir --import-alias "@/*" --use-npm --yes >/dev/null
 cd app
+# no CI, sem identidade git, o create-next-app pode não criar o repositório
+[ -d .git ] || { git init -q && git add -A && git -c user.name=ci -c user.email=ci@example.com commit -qm "Initial commit from Create Next App"; }
 QS detect
 QS install
 npx playwright install --with-deps chromium >/dev/null 2>&1 || npx playwright install chromium
