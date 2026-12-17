@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-const SCRIPT = new URL("../skills/nextjs-quality-setup/scripts/quality.mjs", import.meta.url).pathname;
+const SCRIPT = new URL("../skills/nextjs-setup/scripts/quality.mjs", import.meta.url).pathname;
 
 const CNA_ESLINT = `import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
