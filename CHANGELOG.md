@@ -6,6 +6,24 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-17
+
+### Added
+
+- `scripts/init.sh`: cria um projeto Next.js limpo (remove os exemplos do `create-next-app`, sem Tailwind), instala a stack de qualidade, verifica tudo e faz o primeiro commit. Recusa pasta não vazia.
+- `templates/clean/`: layout e home mínimos para o projeto novo.
+- Teste ponta a ponta do `init.sh` em `tests/e2e.sh`, junto do caminho de projeto existente.
+
+### Changed
+
+- Skill renomeada de `nextjs-quality-setup` para `nextjs-setup`. O repositório também foi renomeado; o GitHub redireciona a URL antiga.
+- README e CONTRIBUTING reescritos no mesmo formato da `nestjs-setup`.
+
+### Removed
+
+- Manifests `.claude-plugin/plugin.json` e `marketplace.json`: a skill é instalada por symlink ou pelo CLI `skills`, como descrito no README.
+- Referência à instalação como plugin do Claude Code.
+
 ## [1.1.0] - 2026-12-13
 
 ### Added
@@ -42,7 +60,8 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - README com instalação no Claude Code, Codex, Antigravity e claude.ai.
 - Validação automática da skill no GitHub Actions.
 
-[Unreleased]: https://github.com/claudiosoaresdev/nextjs-quality-setup/compare/v1.1.0...HEAD
-[1.1.0]: https://github.com/claudiosoaresdev/nextjs-quality-setup/compare/v1.0.1...v1.1.0
-[1.0.1]: https://github.com/claudiosoaresdev/nextjs-quality-setup/compare/v1.0.0...v1.0.1
-[1.0.0]: https://github.com/claudiosoaresdev/nextjs-quality-setup/releases/tag/v1.0.0
+[Unreleased]: https://github.com/claudiosoaresdev/nextjs-setup/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/claudiosoaresdev/nextjs-setup/compare/v1.1.0...v2.0.0
+[1.1.0]: https://github.com/claudiosoaresdev/nextjs-setup/compare/v1.0.1...v1.1.0
+[1.0.1]: https://github.com/claudiosoaresdev/nextjs-setup/compare/v1.0.0...v1.0.1
+[1.0.0]: https://github.com/claudiosoaresdev/nextjs-setup/releases/tag/v1.0.0

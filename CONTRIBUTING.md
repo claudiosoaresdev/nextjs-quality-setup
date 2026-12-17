@@ -1,10 +1,10 @@
 # Como contribuir
 
-Obrigado pelo interesse em melhorar a skill `nextjs-quality-setup`.
+Obrigado pelo interesse em melhorar a skill `nextjs-setup`.
 
 ## Reportar um problema
 
-Abra uma [issue](https://github.com/claudiosoaresdev/nextjs-quality-setup/issues/new/choose) com:
+Abra uma [issue](https://github.com/claudiosoaresdev/nextjs-setup/issues/new/choose) com:
 
 - o agente usado (Claude Code, Codex, Antigravity ou outro) e a versão;
 - o que você pediu ao agente;
@@ -13,7 +13,7 @@ Abra uma [issue](https://github.com/claudiosoaresdev/nextjs-quality-setup/issues
 ## Propor uma mudança
 
 1. Faça um fork e crie uma branch a partir de `main` (`feat/minha-melhoria`).
-2. Edite os arquivos em `skills/nextjs-quality-setup/`. O `SKILL.md` é a única fonte de instruções da skill; arquivos de apoio ficam nas subpastas dela.
+2. Edite os arquivos em `skills/nextjs-setup/`. O `SKILL.md` é a única fonte de instruções da skill; arquivos de apoio ficam nas subpastas dela.
 3. Rode a validação local:
 
    ```bash
@@ -26,4 +26,4 @@ Abra uma [issue](https://github.com/claudiosoaresdev/nextjs-quality-setup/issues
 
 ## Versionamento
 
-O projeto segue [SemVer](https://semver.org/lang/pt-BR/). A versão aparece em três lugares e deve ser igual em todos: `CHANGELOG.md`, `.claude-plugin/plugin.json` (e `marketplace.json`) e o `metadata.version` do `SKILL.md`. Cada release ganha uma tag `vX.Y.Z` e uma release no GitHub.
+O projeto segue [SemVer](https://semver.org/lang/pt-BR/). A versão aparece em dois lugares e deve ser igual: o `metadata.version` do `SKILL.md` e a seção da versão no `CHANGELOG.md`. O `validate.mjs` confere os dois. Cada release ganha uma tag `vX.Y.Z` e uma release no GitHub.

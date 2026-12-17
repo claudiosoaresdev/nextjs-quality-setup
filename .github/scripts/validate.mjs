@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Valida a skill do repositório: frontmatter do SKILL.md, manifests do plugin,
+// Valida a skill do repositório: frontmatter do SKILL.md, versão no CHANGELOG,
 // caminhos citados e sintaxe dos scripts. Sem dependências.
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -36,15 +36,8 @@ const skills = existsSync(skillsDir)
   : [];
 if (skills.length === 0) fail("nenhuma skill em skills/");
 
-const plugin = JSON.parse(readFileSync(join(root, ".claude-plugin/plugin.json"), "utf8"));
-const market = JSON.parse(readFileSync(join(root, ".claude-plugin/marketplace.json"), "utf8"));
-if (!plugin.name || !plugin.version) fail("plugin.json sem name ou version");
-const entry = market.plugins?.find((p) => p.name === plugin.name);
-if (!entry) fail("marketplace.json não lista o plugin");
-else if (entry.version !== plugin.version) fail("versões diferentes em plugin.json e marketplace.json");
-
 const changelog = readFileSync(join(root, "CHANGELOG.md"), "utf8");
-if (!changelog.includes(`## [${plugin.version}]`)) fail(`CHANGELOG.md sem a versão ${plugin.version}`);
+const versions = [];
 
 for (const name of skills) {
   const dir = join(skillsDir, name);
@@ -65,8 +58,11 @@ for (const name of skills) {
   if (!fm.description) fail(`${name}: falta description`);
   else if (fm.description.length > 1024)
     fail(`${name}: description tem ${fm.description.length} caracteres (máximo 1024)`);
-  if (fm.version && fm.version !== plugin.version)
-    fail(`${name}: metadata.version (${fm.version}) difere do plugin.json (${plugin.version})`);
+  if (!fm.version) fail(`${name}: falta metadata.version`);
+  else {
+    versions.push(fm.version);
+    if (!changelog.includes(`## [${fm.version}]`)) fail(`${name}: CHANGELOG.md sem a versão ${fm.version}`);
+  }
 
   const nested = walk(dir).filter((p) => p !== file && p.endsWith("/SKILL.md"));
   for (const p of nested) fail(`${name}: SKILL.md extra em ${relative(root, p)}`);
@@ -92,4 +88,4 @@ if (errors.length) {
   console.error(`✗ ${errors.length} problema(s):\n- ${errors.join("\n- ")}`);
   process.exit(1);
 }
-console.log(`✓ ${skills.length} skill(s) válida(s): ${skills.join(", ")} (v${plugin.version})`);
+console.log(`✓ ${skills.length} skill(s) válida(s): ${skills.join(", ")} (v${versions.join(", v")})`);
